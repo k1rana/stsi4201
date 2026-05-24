@@ -1,16 +1,28 @@
-// Kelas untuk merepresentasikan item menu di restoran
 public class Menu {
-    // Nama item menu
-    String name;
-    // Harga item menu
-    int price;
-    // Kategori item menu (makanan atau minuman)
-    String category;
 
-    // Konstruktor untuk kelas Menu
-    public Menu(String name, int price, String category) {
+    private String name;
+    private long price;
+    private String category;
+
+    public Menu(String name, long price, String category) {
         this.name = name;
         this.price = price;
         this.category = category;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public long getPrice() {
+        return price;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setPrice(long price) {
+        this.price = price;
     }
 }
