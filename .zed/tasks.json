@@ -1,0 +1,20 @@
+[
+  {
+    "label": "Compile Java",
+    "command": "mkdir -p out && javac -d out *.java",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": false
+  },
+  {
+    "label": "Run Java",
+    "command": "java -cp out Main",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": true
+  },
+  {
+    "label": "Compile and Run Java",
+    "command": "mkdir -p out && javac -d out *.java && java -cp out Main",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": true
+  }
+]

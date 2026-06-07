@@ -1,50 +1,71 @@
-# Tugas Praktik 2 - Aplikasi Restoran (Java)
+# Tugas Praktik 3 - Manajemen Restoran (Java)
 
 - Nama : Farhan Brillan Widyakirana
 - NIM : 055239476
 - UT Daerah : 45 - Yogyakarta
 
 ## Deskripsi Persoalan
-Aplikasi restoran sederhana yang dapat menyimpan data menu makanan & minuman, menerima pesanan pelanggan, menghitung total biaya (pajak, biaya layanan, diskon, dan promo), mencetak struk, serta menyediakan menu pengelolaan untuk pemilik restoran.
+Program console Java untuk manajemen restoran. Program dapat mengelola item menu, menerima pesanan pelanggan, menghitung total dengan diskon, menampilkan struk, serta menyimpan/memuat data menu dan struk melalui file teks.
 
-## Ringkasan Solusi
-- Program berbasis console dengan 2 kelas: `Menu` dan `Main`.
-- Data menu disimpan dalam array dan ditampilkan **dikelompokkan per kategori**.
-- Pemesanan dilakukan berulang hingga pengguna mengetik `selesai`.
-- Perhitungan biaya meliputi:
-  - Pajak 10%
-  - Biaya layanan Rp 20.000
-  - Diskon 10% jika subtotal > Rp 100.000
-  - Promo **Beli 1 Gratis 1 minuman** jika subtotal > Rp 50.000
-- Struk pembayaran menampilkan item, jumlah, harga, subtotal, diskon/promo, pajak, biaya layanan, dan total bayar.
-- Manajemen menu: tambah menu (bisa banyak sekaligus), ubah harga, hapus menu, serta konfirmasi `Ya/Tidak`.
-
-## Struktur Keputusan & Pengulangan
-- **Keputusan**: `if`, `if-else`, `if-else if`, `switch`, dan **nested if**.
-- **Pengulangan**: `for`, `for-each`, `while`, dan `do-while`.
+## Konsep PBO yang Digunakan
+- **Abstraction**: `MenuItem` dibuat sebagai abstract class dengan method abstract `displayMenu()`.
+- **Inheritance**: `Makanan`, `Minuman`, dan `Diskon` mewarisi `MenuItem`.
+- **Encapsulation**: atribut class dibuat `private` dan diakses melalui getter/setter.
+- **Polymorphism**: setiap subclass meng-override `displayMenu()` sesuai jenis item.
+- **Exception handling**: `MenuNotFoundException` digunakan saat nomor menu tidak ditemukan.
+- **I/O dan operasi file**: menu disimpan/dimuat dari `menu.txt`, struk disimpan/dimuat dari `struk.txt`.
+- **ArrayList**: `Menu` menyimpan semua `MenuItem`, `Order` menyimpan item pesanan dan jumlahnya.
+- **String, keputusan, pengulangan**: digunakan dalam input, validasi, menu utama, proses pesanan, dan pembacaan file.
 
 ## Struktur File
-- `Menu.java` — kelas untuk data menu.
-- `Main.java` — program utama, pemesanan, perhitungan, struk, dan pengelolaan menu.
+- `Main.java` — program utama dan menu interaktif.
+- `MenuItem.java` — abstract class dasar untuk semua item menu.
+- `Makanan.java` — subclass untuk menu makanan.
+- `Minuman.java` — subclass untuk menu minuman.
+- `Diskon.java` — subclass untuk item diskon.
+- `Menu.java` — pengelola daftar menu menggunakan `ArrayList<MenuItem>`.
+- `Order.java` — pengelola pesanan pelanggan, total biaya, dan struk.
+- `MenuNotFoundException.java` — custom exception saat item menu tidak ditemukan.
+- `menu.txt` — file data menu, dibuat otomatis saat program pertama dijalankan.
+- `struk.txt` — file struk pesanan, dibuat saat struk disimpan.
+
+## Fitur Program
+1. Menambahkan item baru ke menu: makanan, minuman, atau diskon.
+2. Menampilkan menu restoran.
+3. Menerima pesanan pelanggan dan mencatat jumlah item.
+4. Menghitung total biaya pesanan dengan diskon otomatis.
+5. Menampilkan dan menyimpan struk pesanan.
+6. Memuat struk dari file teks.
+7. Keluar dari program.
+
+## Format File Menu
+Data menu disimpan dalam format:
+
+```txt
+Tipe|Nama|Harga|Detail
+```
+
+Contoh:
+
+```txt
+Makanan|Nasi Goreng|35000.0|Berat
+Minuman|Es Teh|8000.0|Dingin
+Diskon|Diskon Akhir Pekan|0.0|10.0
+```
 
 ## Cara Menjalankan
 ```sh
-javac Main.java Menu.java
+javac *.java
 java Main
 ```
 
-## Checklist Indikator
-- [ ] Mengimplementasikan tipe data, variabel, identifier, dan keyword pada class, object, dan method.
-- [ ] Mengimplementasikan Array dan/atau String dalam method.
-- [ ] Mengimplementasikan struktur keputusan: `if`, `if-else`, `if-else if`, `switch case`, `nested if`.
-- [ ] Mengimplementasikan struktur pengulangan: `for`, `for-each`, `while`, `do-while`.
-
-## Checklist Fitur Soal
-- [ ] Input menu restoran dengan kategori makanan & minuman (minimal 4 menu per kategori).
-- [ ] Pemesanan sampai input `selesai` (input di luar pilihan diminta ulang).
-- [ ] Perhitungan pajak, biaya layanan, diskon, dan promo.
-- [ ] Pencetakan struk dengan rincian lengkap.
-- [ ] Manajemen menu: tambah, ubah harga, hapus, dan konfirmasi `Ya/Tidak`.
-
----
-Jika Anda ingin saya menandai checklist yang sudah terpenuhi, beri tahu saja.
+## Checklist Indikator Tugas 3
+- [x] Abstract class `MenuItem`.
+- [x] Inheritance pada `Makanan`, `Minuman`, dan `Diskon`.
+- [x] Encapsulation dengan atribut `private` dan getter/setter.
+- [x] Polymorphism melalui override `displayMenu()`.
+- [x] Exception handling dengan `MenuNotFoundException`.
+- [x] I/O dan operasi file untuk `menu.txt` dan `struk.txt`.
+- [x] Struktur keputusan `if`, `else if`, `switch`.
+- [x] Struktur pengulangan `while`, `for`.
+- [x] `ArrayList` dan `String`.
